@@ -1,38 +1,38 @@
 # Antigravity CLI
 
-Antigravity CLI understands your codebase, makes edits with your permission, and executes commands — right from your terminal.
+Antigravity CLI 能够理解你的代码库，在获得你授权后执行编辑并运行命令——一切都可以直接在终端中完成。
 
-- **Official Docs**: [antigravity.google/docs/cli/overview](https://antigravity.google/docs/cli/overview)
-- **Official Website**: [antigravity.google/product/antigravity-cli](https://antigravity.google/product/antigravity-cli)
+- **官方文档**: [antigravity.google/docs/cli/overview](https://antigravity.google/docs/cli/overview)
+- **官方网站**: [antigravity.google/product/antigravity-cli](https://antigravity.google/product/antigravity-cli)
 
-![Antigravity CLI Demo](agy-cli-demo.gif)
-
----
-
-Antigravity CLI brings the core capabilities of Antigravity 2.0 (multi-step reasoning, multi-file editing, tool calling, and persistent history) directly to your terminal. It is optimized for keyboard-driven workflows and remote SSH sessions with minimal resource overhead.
+![Antigravity CLI 演示](agy-cli-demo.gif)
 
 ---
 
-## Features at a Glance
+Antigravity CLI 将 Antigravity 2.0 的核心能力（多步推理、多文件编辑、工具调用与持久化历史记录）直接带入终端。它针对键盘驱动的工作流和远程 SSH 会话进行了优化，资源占用极低。
 
-| Feature | Antigravity CLI | Antigravity 2.0 |
+---
+
+## 核心特性一览
+
+| 特性 | Antigravity CLI | Antigravity 2.0 |
 | :--- | :--- | :--- |
-| **Primary Focus** | Speed, keyboard efficiency, low overhead | Comprehensiveness, visual orchestration, project management |
-| **Interface** | Terminal User Interface (TUI) | Full Rich GUI Application |
-| **Workflows** | SSH/Remote sessions, keyboard-first | Local workspaces, heavy orchestration |
-| **Agent Engine** | Shared Core Agent Engine | Shared Core Agent Engine |
+| **核心定位** | 速度、键盘效率、低资源占用 | 全面功能、可视化编排、项目管理 |
+| **界面形态** | 终端用户界面（TUI） | 完整的富交互图形界面应用（GUI） |
+| **适用工作流** | SSH/远程会话、键盘优先 | 本地工作区、重度编排 |
+| **代理引擎** | 共享核心代理引擎 | 共享核心代理引擎 |
 
 ---
 
-## Integration
+## 集成特性
 
-- **Shared Agent Engine**: Both interfaces run on the same core agent engine. Improvements automatically apply to both.
-- **Shared Settings**: Preferences and permissions sync bidirectionally.
-- **Session Export**: Export terminal sessions to the Antigravity 2.0 GUI to continue working.
+- **共享代理引擎**：两种界面运行在同一套核心代理引擎上，改进会同时生效。
+- **共享设置**：偏好设置与权限配置双向同步。
+- **会话导出**：可将终端会话导出到 Antigravity 2.0 图形界面继续工作。
 
 ---
 
-## Installation
+## 安装
 
 ### macOS / Linux
 ```bash
@@ -49,9 +49,9 @@ irm https://antigravity.google/cli/install.ps1 | iex
 curl -fsSL https://antigravity.google/cli/install.cmd -o install.cmd && install.cmd && del install.cmd
 ```
 
-## Usage
+## 使用方法
 
-After installation, start Antigravity CLI by running:
+安装完成后，运行以下命令启动 Antigravity CLI：
 
 ```bash
 agy
@@ -59,27 +59,27 @@ agy
 
 ---
 
-## Authentication
+## 身份认证
 
-The CLI authenticates via the system keyring, falling back to Google Sign-In if no active session exists.
+CLI 通过系统密钥环进行身份认证；如果没有活动会话，则回退至 Google 登录。
 
-- **Local**: Automatically opens your default browser.
-- **Remote / SSH**: Detects SSH sessions and prints an authorization URL to complete login locally.
-- **Sign Out**: Run `/logout` to clear saved credentials.
+- **本地环境**：自动打开默认浏览器。
+- **远程 / SSH**：自动检测 SSH 会话，并打印授权链接供你在本地完成登录。
+- **退出登录**：运行 `/logout` 清除已保存的凭据。
 
 > [!NOTE]
-> For enterprise access, connect your GCP project during onboarding. See the Enterprise page for details.
+> 企业版访问请在引导流程中关联你的 GCP 项目。详情请参阅企业版文档页面。
 
 ---
 
-## Terms of Service & Data Use
+## 服务条款与数据使用
 
 > [!WARNING]
-> AI coding agents are known to have certain security risks, including autonomous code execution, data exfiltration, prompt injection, and supply chain risks. Ensure that you monitor and verify all actions taken by the agent.
+> 已知 AI 编程代理存在一定的安全风险，包括自主代码执行、数据泄露、提示词注入以及供应链风险。请务必监控并验证代理执行的所有操作。
 
-By using Antigravity CLI, you agree to help improve the product by allowing Google to collect and use your Interactions data, subject to the Google Terms of Service and Google Privacy Policy. You can choose to opt out at any time via your settings.
+使用 Antigravity CLI 即表示你同意在遵守《Google 服务条款》和《Google 隐私权政策》的前提下，允许 Google 收集并使用你的交互数据以改进产品。你可以随时在设置中选择退出。
 
-### Legal & Privacy Links
+### 法律与隐私链接
 
-- **Terms of Service**: [antigravity.google/terms](https://antigravity.google/terms)
-- **Privacy Policy**: [policies.google.com/privacy](https://policies.google.com/privacy)
+- **服务条款**: [antigravity.google/terms](https://antigravity.google/terms)
+- **隐私权政策**: [policies.google.com/privacy](https://policies.google.com/privacy)

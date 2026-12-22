@@ -1,5 +1,5 @@
-name:  Antigravity CLI - Feature Request
-description: Propose a new feature or improvement for Antigravity CLI
+name: Antigravity CLI - 功能请求
+description: 为 Antigravity CLI 提出新功能或改进建议
 title: "[Feature Request]: "
 labels: ["type: feature request"]
 assignees: []
@@ -8,35 +8,35 @@ body:
     attributes:
       value: |
         > [!IMPORTANT]
-        > Thanks for taking the time to fill out this bug report!
+        > 感谢你抽出时间提交此功能请求！
         >
-        > Please search **[existing issues](https://github.com/google-antigravity/antigravity-cli/issues)** to see if a similar feature has been requested
+        > 提交前请先搜索**[现有 Issue](https://github.com/google-antigravity/antigravity-cli/issues)**，确认是否已有类似的功能请求。
   - type: textarea
     id: pitch
     attributes:
-      label: Is your feature request related to a specific problem?
-      description: A clear and concise description of what the problem is
-      placeholder: Describe the problem or limitation...
+      label: 该功能请求是否与某个具体问题相关？
+      description: 清晰简洁地描述当前遇到的问题
+      placeholder: 描述问题或限制...
     validations:
       required: false
   - type: textarea
     id: solution
     attributes:
-      label: Describe the solution you'd like
-      description: A clear and concise description of what you want to happen
-      placeholder: Describe your proposed feature or improvement...
+      label: 描述你期望的解决方案
+      description: 清晰简洁地描述你希望实现的功能或效果
+      placeholder: 描述你建议的功能或改进...
     validations:
       required: true
   - type: textarea
     id: alternatives
     attributes:
-      label: Describe alternatives you've considered
-      description: A clear and concise description of any alternative solutions or features you've considered
-      placeholder: What other solutions did you think of?
+      label: 描述你考虑过的替代方案
+      description: 清晰简洁地描述你考虑过的其他解决方案或功能
+      placeholder: 你还想到过哪些其他方案？
     validations:
       required: false
   - type: textarea
     id: additional-context
     attributes:
-      label: Additional context
-      description: Add any other context, CLI output examples, screenshots about the feature request here
+      label: 补充说明
+      description: 在此添加关于该功能请求的其他上下文、CLI 输出示例或截图

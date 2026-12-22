@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-# Extract fields from JSON payload on stdin using NUL delimiters (avoiding eval)
+# 使用 NUL 分隔符从标准输入 JSON 中提取字段（避免使用 eval）
 STATE="idle"
 CWD=""
 {
@@ -13,7 +13,7 @@ CWD=""
   ' 2>/dev/null
 ) || { STATE="idle"; CWD=""; }
 
-# Try to extract CitC workspace name from CWD
+# 尝试从当前工作目录提取 CitC 工作区名称
 if [ -n "$CWD" ]; then
   if [[ "$CWD" =~ /google/src/cloud/[^/]+/([^/]+) ]]; then
     WORKSPACE="${BASH_REMATCH[1]}"
@@ -21,19 +21,19 @@ if [ -n "$CWD" ]; then
     WORKSPACE=$(basename -- "$CWD")
   fi
 else
-  WORKSPACE="unknown"
+  WORKSPACE="未知"
 fi
 
-# Map state to emoji
+# 将状态映射为表情符号和中文标签
 case "$STATE" in
-  initializing) EMOJI="🚀" ;;
-  idle)         EMOJI="😴" ;;
-  thinking)     EMOJI="🤔" ;;
-  working)      EMOJI="🏃" ;;
-  tool_use)     EMOJI="🛠️" ;;
-  *)            EMOJI="🤖" ;;
+  initializing) EMOJI="🚀"; STATE_LABEL="初始化中" ;;
+  idle)         EMOJI="😴"; STATE_LABEL="空闲" ;;
+  thinking)     EMOJI="🤔"; STATE_LABEL="思考中" ;;
+  working)      EMOJI="🏃"; STATE_LABEL="执行中" ;;
+  tool_use)     EMOJI="🛠️"; STATE_LABEL="工具调用" ;;
+  *)            EMOJI="🤖"; STATE_LABEL="$STATE" ;;
 esac
 
-TITLE="$EMOJI $STATE | $WORKSPACE"
+TITLE="$EMOJI $STATE_LABEL | $WORKSPACE"
 
 printf '%s\n' "$TITLE"

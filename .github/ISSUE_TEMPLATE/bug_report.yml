@@ -1,5 +1,5 @@
-name:  Antigravity CLI - Bug Template
-description: File a bug report for the Antigravity CLI
+name: Antigravity CLI - Bug 报告模板
+description: 提交 Antigravity CLI 的 Bug 报告
 title: "[Bug]: "
 labels: ["bug"]
 assignees: []
@@ -8,58 +8,58 @@ body:
     attributes:
       value: |
         > [!IMPORTANT]
-        > Thanks for taking the time to fill out this bug report!
+        > 感谢你抽出时间填写此 Bug 报告！
         >
-        > Please search **[existing issues](https://github.com/google-antigravity/antigravity-cli/issues)** to see if an issue already exists for the bug you encountered
+        > 提交前请先搜索**[现有 Issue](https://github.com/google-antigravity/antigravity-cli/issues)**，确认你遇到的问题是否已被报告过。
   - type: input
     id: cli-version
     attributes:
-      label: Antigravity CLI Version
-      description: Run `agy --version` or `antigravity --version` and paste the output
-      placeholder: e.g., 1.1.5
+      label: Antigravity CLI 版本
+      description: 运行 `agy --version` 或 `antigravity --version` 并粘贴输出
+      placeholder: 例如：1.1.5
     validations:
       required: true
   - type: textarea
     id: environment
     attributes:
-      label: Environment Context
+      label: 环境信息
       value: |
-        - **OS:** 
+        - **操作系统:** 
         - **Shell:**
-        - **Terminal Emulator:** 
-        - **Runtime Version:** 
-        - **Hardware Details:** 
+        - **终端模拟器:** 
+        - **运行时版本:** 
+        - **硬件详情:** 
     validations:
       required: true
   - type: textarea
     id: reproduction
     attributes:
-      label: Steps to Reproduce
-      description: Explain the steps required to replicate the problem
+      label: 复现步骤
+      description: 说明复现该问题所需的步骤
       value: |
-        1. Go to '...'
-        2. Run command '...'
-        3. See error '...'
+        1. 前往 '...'
+        2. 运行命令 '...'
+        3. 看到错误 '...'
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Expected Behavior
-      description: A clear and concise description of what you expected to happen
+      label: 预期行为
+      description: 清晰简洁地描述你预期的结果
     validations:
       required: true
   - type: textarea
     id: actual
     attributes:
-      label: Actual Behavior / Error Screenshots
-      description: What actually happened? (Include screenshots, CLI exit code or terminal output)
+      label: 实际行为 / 错误截图
+      description: 实际发生了什么？（请附上截图、CLI 退出码或终端输出）
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
-      label: Logs & Configurations
-      description: Note that this output may contain your email address. Please remove them before submitting
+      label: 日志与配置
+      description: 请注意输出内容可能包含你的电子邮箱地址，提交前请先移除
     validations:
       required: false

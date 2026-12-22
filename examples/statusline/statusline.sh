@@ -1,13 +1,13 @@
 #!/bin/bash
 set -euo pipefail
 
-# ─── ANSI Helpers (Standard 16-color palette only) ───────────────────────────
-R="\033[0m"         # Reset
-B="\033[1m"         # Bold
-D="\033[2m"         # Dim
-I="\033[3m"         # Italic
+# ─── ANSI 颜色辅助变量（仅使用标准 16 色调色板） ────────────────────────────
+R="\033[0m"         # 重置
+B="\033[1m"         # 加粗
+D="\033[2m"         # 暗淡
+I="\033[3m"         # 斜体
 
-# Foreground accents (Standard 16 colors)
+# 前景强调色（标准 16 色）
 FG_BLACK="\033[30m"
 FG_RED="\033[31m"
 FG_GREEN="\033[32m"
@@ -26,11 +26,11 @@ FG_BRIGHT_MAGENTA="\033[95m"
 FG_BRIGHT_CYAN="\033[96m"
 FG_BRIGHT_WHITE="\033[97m"
 
-# Number Highlight Color
+# 数字高亮颜色
 NUM_COLOR="${FG_BRIGHT_WHITE}${B}"
 
-# ─── Parse JSON from stdin (Single jq pass for performance) ──────────────────
-# Extract all fields in one pass to prevent spawning jq 8 times.
+# ─── 从标准输入解析 JSON（单次调用 jq 以提升性能） ───────────────────────────
+# 一次性提取所有字段，避免重复启动 8 次 jq 进程。
 {
   read -r STATE
   read -r USED_PCT
@@ -57,21 +57,21 @@ NUM_COLOR="${FG_BRIGHT_WHITE}${B}"
   ' 2>/dev/null || printf "idle\n0\n\nfalse\nfalse\n0\n0\n0\n\n80\n"
 )"
 
-# ─── Computed Values ─────────────────────────────────────────────────────────
-# Use LC_NUMERIC=C to prevent bash printf errors in locales that use commas for decimals
+# ─── 计算值 ──────────────────────────────────────────────────────────────────
+# 使用 LC_NUMERIC=C 防止在逗号作为小数点的语言环境下 bash printf 报错
 PCT_FMT=$(LC_NUMERIC=C printf "%.1f" "$USED_PCT")
 PCT_INT=${USED_PCT%.*}; PCT_INT=${PCT_INT:-0}
 
-# ─── State Indicator (No background colors) ──────────────────────────────────
+# ─── 状态指示器（无背景色） ──────────────────────────────────────────────────
 case "$STATE" in
-  idle)     S="${FG_BRIGHT_GREEN}${B}● READY${R}" ;;
-  thinking) S="${FG_BRIGHT_YELLOW}${B}◆ THINKING${R}" ;;
-  working)  S="${FG_BRIGHT_CYAN}${B}⚙ WORKING${R}" ;;
-  tool_use) S="${FG_BRIGHT_MAGENTA}${B}🔧 TOOL${R}" ;;
+  idle)     S="${FG_BRIGHT_GREEN}${B}● 就绪${R}" ;;
+  thinking) S="${FG_BRIGHT_YELLOW}${B}◆ 思考中${R}" ;;
+  working)  S="${FG_BRIGHT_CYAN}${B}⚙ 执行中${R}" ;;
+  tool_use) S="${FG_BRIGHT_MAGENTA}${B}🔧 工具调用${R}" ;;
   *)        S="${FG_WHITE}${B}⏳ $(echo "$STATE" | tr '[:lower:]' '[:upper:]')${R}" ;;
 esac
 
-# ─── VCS Branch ──────────────────────────────────────────────────────────────
+# ─── 版本控制分支 ────────────────────────────────────────────────────────────
 V=""
 if [ -n "$VCS_BRANCH" ]; then
   if [ "$VCS_DIRTY" = "true" ]; then
@@ -81,25 +81,25 @@ if [ -n "$VCS_BRANCH" ]; then
   fi
 fi
 
-# ─── Model ───────────────────────────────────────────────────────────────────
+# ─── 模型名称 ────────────────────────────────────────────────────────────────
 M=""
 if [ -n "$MODEL" ]; then
   M="${FG_GRAY} ╱ ${FG_BRIGHT_MAGENTA}${I}${MODEL}${R}"
 fi
 
-# ─── Sandbox Badge ───────────────────────────────────────────────────────────
+# ─── 沙盒状态徽章 ────────────────────────────────────────────────────────────
 if [ "$SANDBOX" = "true" ]; then
-  SB="${FG_GRAY}sandbox ${FG_BRIGHT_GREEN}${B}ON${R}"
+  SB="${FG_GRAY}沙盒 ${FG_BRIGHT_GREEN}${B}开启${R}"
 else
-  SB="${FG_GRAY}sandbox off${R}"
+  SB="${FG_GRAY}沙盒 关闭${R}"
 fi
 
-# ─── Context Bar (15 segments, fine-grain Unicode) ────────────────────────────
+# ─── 上下文进度条（15 段，精细 Unicode 块字符） ─────────────────────────────
 BAR_LEN=15
 FILLED=$((PCT_INT * BAR_LEN / 100))
 REMAINDER=$(( (PCT_INT * BAR_LEN) % 100 ))
 
-# Pick color based on percentage
+# 根据使用百分比选择颜色
 if [ "$PCT_INT" -ge 90 ]; then
   BAR_COLOR="$FG_BRIGHT_RED"
 elif [ "$PCT_INT" -ge 60 ]; then
@@ -108,7 +108,7 @@ else
   BAR_COLOR="$FG_BRIGHT_WHITE"
 fi
 
-# Build bar with partial-fill last block
+# 构建进度条，末尾块支持局部填充
 BAR=""
 for ((i = 0; i < BAR_LEN; i++)); do
   if [ "$i" -lt "$FILLED" ]; then
@@ -128,28 +128,28 @@ for ((i = 0; i < BAR_LEN; i++)); do
   fi
 done
 
-# ─── Stats ───────────────────────────────────────────────────────────────────
-CTX="${FG_GRAY}ctx ${BAR_COLOR}${BAR} ${NUM_COLOR}${PCT_FMT}%${R}"
-ART_FMT="${FG_GRAY}artifacts ${NUM_COLOR}${ARTIFACTS}${R}"
-SUB_FMT="${FG_GRAY}subagents ${NUM_COLOR}${SUBAGENTS}${R}"
-BG_FMT="${FG_GRAY}tasks ${NUM_COLOR}${BG_TASKS}${R}"
+# ─── 统计指标 ────────────────────────────────────────────────────────────────
+CTX="${FG_GRAY}上下文 ${BAR_COLOR}${BAR} ${NUM_COLOR}${PCT_FMT}%${R}"
+ART_FMT="${FG_GRAY}产物 ${NUM_COLOR}${ARTIFACTS}${R}"
+SUB_FMT="${FG_GRAY}子代理 ${NUM_COLOR}${SUBAGENTS}${R}"
+BG_FMT="${FG_GRAY}任务 ${NUM_COLOR}${BG_TASKS}${R}"
 
-# ─── Separators ──────────────────────────────────────────────────────────────
+# ─── 分隔符 ──────────────────────────────────────────────────────────────────
 DOT="${FG_GRAY} · ${R}"
 
-# ─── Output ──────────────────────────────────────────────────────────────────
+# ─── 输出布局 ────────────────────────────────────────────────────────────────
 LINE1="${S}${M}${V}"
 LINE2=" ${CTX}${DOT}${ART_FMT}${DOT}${SUB_FMT}${DOT}${BG_FMT}${DOT}${SB}"
 
 if [ "$COLS" -ge 120 ]; then
-  # Wide: single line
+  # 宽屏：单行显示
   echo -e "${LINE1}${FG_GRAY}  │  ${R}${LINE2}"
 elif [ "$COLS" -ge 80 ]; then
-  # Medium: two-line layout with border
+  # 中屏：带边框双行布局
   echo -e "${FG_GRAY}╭─${R} ${LINE1}"
   echo -e "${FG_GRAY}╰─${R}${LINE2}"
 else
-  # Narrow: compact two-line, minimal chrome
+  # 窄屏：紧凑双行，最简装饰
   echo -e "${S}${M}"
   echo -e "${CTX}${DOT}${BG_FMT}"
 fi
